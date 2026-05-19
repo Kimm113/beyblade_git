@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYBEY WORLD — System Battle ULTRA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="battle.css">
+  <link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+
+<div class="cyber-grid"></div>
+<div class="scanlines"></div>
+
+<div class="app">
+
+  <div class="nav-wrapper">
+    <nav class="navbar">
+      <ul class="nav-menu">
+        <li><a href="../home.html">Home</a></li>
+        <li><a href="../news/news.html">News</a></li>
+        <li><a href="../gallery/gallery.html">Gallery</a></li>
+        <li><a href="../custom/custom.html">Custom</a></li>
+        <li><a href="battle.html" class="active">Battle</a></li>
+        <li><a href="../series/series.html">Series</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="page-hero battle-hero">
+    <h1><span class="accent">COMBAT-ARENA</span><span class="version-tag">v3.0</span></h1>
+    <p>Calibrate parameters, select tactical configurations, and initiate combat simulations</p>
+  </div>
+
+  <div class="battle-container">
+
+    <div class="side left-side">
+      <div class="selector-card">
+        <label class="custom-label">// ALLOCATE BLUEPRINT</label>
+        <div class="select-wrapper">
+          <select id="custom-selector" onchange="selectCustom()"></select>
+          <span class="select-arrow"></span>
+        </div>
+      </div>
+
+      <div class="display-pod combat-glow-blue">
+        <div class="pod-grid"></div>
+        <img id="bey1-img" alt="Player Asset" style="display:none">
+      </div>
+
+      <div class="stats-box client-diagnostics">
+        <div class="stats-title">// ASSET PROFILE</div>
+        <div class="stat">
+          <div class="stat-top"><span>ATTACK</span><span id="atk1-val" class="neon-txt-red">0</span></div>
+          <div class="bar-container"><div class="bar" id="atk1-bar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>DEFENSE</span><span id="def1-val" class="neon-txt-blue">0</span></div>
+          <div class="bar-container"><div class="bar" id="def1-bar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>STAMINA</span><span id="stm1-val" class="neon-txt-green">0</span></div>
+          <div class="bar-container"><div class="bar" id="stm1-bar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>TACTICAL RATING</span></div>
+          <div class="stars-container"><div class="stars" id="stars1"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-hub">
+      <div class="vs-graphic">VS</div>
+      <button id="battleBtn" onclick="startBattle()">ENGAGE SIMULATION ⚡</button>
+      <div class="hub-status-text">// STABLE ORBITAL LOCK</div>
+    </div>
+
+    <div class="side right-side">
+      <div class="selector-card">
+        <label class="custom-label">// TARGET DESIGNATION</label>
+        <div class="select-wrapper">
+          <select id="default-selector" onchange="selectDefault()"></select>
+          <span class="select-arrow"></span>
+        </div>
+      </div>
+
+      <div class="display-pod combat-glow-red">
+        <div class="pod-grid"></div>
+        <img id="bey2-img" alt="Opponent Target" style="display:none">
+      </div>
+
+      <div class="stats-box target-diagnostics">
+        <div class="stats-title">// TARGET DOSSIER</div>
+        <div class="stat">
+          <div class="stat-top"><span>ATTACK</span><span id="atk2-val" class="neon-txt-red">0</span></div>
+          <div class="bar-container"><div class="bar" id="atk2-bar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>DEFENSE</span><span id="def2-val" class="neon-txt-blue">0</span></div>
+          <div class="bar-container"><div class="bar" id="def2-bar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>STAMINA</span><span id="stm2-val" class="neon-txt-green">0</span></div>
+          <div class="bar-container"><div class="bar" id="stm2-bar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>TACTICAL RATING</span></div>
+          <div class="stars-container"><div class="stars" id="stars2"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="battle-overlay">
+    <div id="phase-battle">
+      <div class="arena-ring-back"></div>
+      <div class="arena-ring-front"></div>
+      <div class="clash-sparks" id="clash-sparks"></div>
+      <div class="battle-beys-wrap">
+        <img id="anim-bey1" class="anim-bey bey-left" alt="Striker 1">
+        <img id="anim-bey2" class="anim-bey bey-right" alt="Striker 2">
+      </div>
+      <div class="clash-flash" id="clash-flash"></div>
+      <div class="battle-countdown" id="battle-countdown">3</div>
+    </div>
+
+    <div id="phase-video">
+      <video id="clash-video" playsinline>
+        <source src="clash.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div id="phase-winner">
+      <div class="winner-modal-box">
+        <div class="winner-header-bar">// TERMINAL ENGAGEMENT LOG</div>
+        <div class="winner-content">
+          <div class="winner-label" id="winner-label">VICTORIOUS ASSET</div>
+          <div class="winner-name" id="winner-name">UNKNOWN DESIGNATION</div>
+          <div class="winner-stats" id="winner-stats"></div>
+          <div class="tap-continue">// CLICK ANYWHERE TO FLUSH CACHE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="battle.js"></script>
+<script src="../nav.js"></script>
+  <footer class="site-footer">
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <p>// BEYBEY WORLD © 2026 CORE_SYSTEM. ALL RIGHTS RESERVED.</p>
+      <a class="footer-about-link" href="../about.html">ABOUT US</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Burger nav styles (responsive) */
+.nav-toggle {
+  display: none;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: white;
+  border-radius: 999px;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.2s ease;
+}
+
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, .15);
+}
+
+@media (max-width: 640px) {
+  /* Hide the original wide desktop menu rows */
+  .navbar > .nav-menu,
+  .navbar > .nav-links {
+    display: none !important;
+  }
+
+  /* Show the toggle button */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Structural adjustment for mobile layout */
+  .nav-wrapper {
+    top: 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .navbar {
+    height: auto;
+    max-width: 520px;
+    width: calc(100% - 24px);
+    padding: 8px 12px;
+    flex-direction: column;
+    border-radius: 24px;
+  }
+
+  /* Mobile menu rules */
+  .navbar .nav-links-mobile {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease;
+  }
+
+  /* Smooth reveal when wrapper has the .open class */
+  .nav-wrapper.open .nav-links-mobile {
+    max-height: 300px; 
+    padding: 12px 0 6px 0;
+  }
+
+  .nav-links-mobile li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links-mobile a {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+  }
+}

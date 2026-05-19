@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYBEY WORLD — ARCHIVE GALLERY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="../nav.css">
+  
+</head>
+<body>
+
+<div class="cyber-grid"></div>
+<div class="scanlines"></div>
+
+<div class="beybey-gallery">
+
+<div class="nav-wrapper">
+  <div class="nav-burger-wrap"></div>
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="../home.html">Home</a></li>
+      <li><a href="../news/news.html">News</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="../custom/custom.html">Custom</a></li>
+      <li><a href="../battle/battle.html">Battle</a></li>
+      <li><a href="../series/series.html">Series</a></li>
+    </ul>
+  </nav>
+</div>
+
+  <section class="hero">
+    <div class="container">
+      <h1><span class="accent">DATA-ARCHIVE</span><span class="version-tag">v3.0</span></h1>
+      <p>Decentralized historical ledger index tracking asset deployment records and technical configurations</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">// ALL_ENTRIES</button>
+        <button class="filter-btn" data-filter="og">// GEN_1_OG</button>
+        <button class="filter-btn" data-filter="metal">// GEN_2_METAL</button>
+        <button class="filter-btn" data-filter="burst">// GEN_3_BURST</button>
+        <button class="filter-btn" data-filter="x">// GEN_4_X</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+
+    </div>
+  </section>
+
+</div>
+
+<script src="gallery.js"></script>
+<script src="../nav.js"></script>
+  <footer class="site-footer">
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <p>// BEYBEY WORLD © 2026 CORE_SYSTEM. ALL RIGHTS RESERVED.</p>
+      <a class="footer-about-link" href="../about.html">ABOUT US</a>
+    </div>
+  </footer>
+</body>
+</html>

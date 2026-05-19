@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYBEY WORLD — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav.css">
+  <style>
+    :root {
+      --bg-dark: #070714;
+      --panel: rgba(10, 10, 28, 0.9);
+      --border-glow: rgba(146, 93, 255, 0.22);
+      --text-muted: #8f8fb7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg-dark);
+      color: #eef0f6;
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 88px 24px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-hero {
+      text-align: center;
+      padding-bottom: 26px;
+    }
+
+    .about-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 4vw, 4.6rem);
+      letter-spacing: 0.18em;
+      color: #eef0f6;
+      margin-bottom: 10px;
+    }
+
+    .about-hero h1 .accent {
+      color: #00e5ff;
+      text-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+    }
+
+    .about-hero p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .team-card {
+      background: rgba(13, 13, 34, 0.88);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 0 32px rgba(146, 93, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .team-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.32);
+      box-shadow: 0 0 34px rgba(0, 229, 255, 0.12);
+    }
+
+    .team-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(7, 7, 18, 0.95), rgba(20, 15, 44, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      color: #8f8fb7;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.82rem;
+      padding: 18px;
+    }
+
+    .team-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+    }
+
+    .team-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .team-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #00e5ff;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .team-bio {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(146, 93, 255, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+      color: #d6dcff;
+      overflow-wrap: anywhere;
+    }
+
+    .team-bio code {
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .container { padding: 72px 18px 40px; }
+    }
+
+    @media (max-width: 640px) {
+      .about-hero h1 { font-size: 2.8rem; }
+      .about-hero p { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cyber-grid"></div>
+  <div class="scanlines"></div>
+
+  <div class="nav-wrapper">
+    <div class="nav-burger-wrap"></div>
+    <nav class="navbar">
+      <ul class="nav-menu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="news/news.html">News</a></li>
+        <li><a href="gallery/gallery.html">Gallery</a></li>
+        <li><a href="custom/custom.html">Custom</a></li>
+        <li><a href="battle/battle.html">Battle</a></li>
+        <li><a href="series/series.html">Series</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section class="about-hero">
+      <h1>ABOUT <span class="accent">US</span></h1>
+      <p>Meet the BEYBEY WORLD crew — the minds driving the interface, the visual identity, and the battle system experience across this immersive universe.</p>
+    </section>
+
+    <section class="about-grid">
+      <article class="team-card">
+        <div class="team-avatar"><span>PROFILE</span></div>
+        <div>
+          <div class="team-title">ALEX NOVA</div>
+          <div class="team-sub">STUDENT ID: 102934</div>
+          <div class="team-role">UX / INTERFACE DESIGN</div>
+        </div>
+        <p class="team-bio"><code>//</code> Crafting every layout node with cyberpunk contrast, clear hierarchy, and motion-aware responsiveness.</p>
+      </article>
+
+      <article class="team-card">
+        <div class="team-avatar"><span>PROFILE</span></div>
+        <div>
+          <div class="team-title">MIA KIM</div>
+          <div class="team-sub">STUDENT ID: 104582</div>
+          <div class="team-role">FRONT-END ENGINEERING</div>
+        </div>
+        <p class="team-bio"><code>//</code> Building stable carousel systems and polished interactive controls for smooth gameplay flow.</p>
+      </article>
+
+      <article class="team-card">
+        <div class="team-avatar"><span>PROFILE</span></div>
+        <div>
+          <div class="team-title">JAX TORREZ</div>
+          <div class="team-sub">STUDENT ID: 109441</div>
+          <div class="team-role">ANIMATION & ILLUSTRATION</div>
+        </div>
+        <p class="team-bio"><code>//</code> Shaping the visual cadence and neon mood across every layer, card, and background element.</p>
+      </article>
+
+      <article class="team-card">
+        <div class="team-avatar"><span>PROFILE</span></div>
+        <div>
+          <div class="team-title">NOVA REED</div>
+          <div class="team-sub">STUDENT ID: 107223</div>
+          <div class="team-role">SYSTEM ARCHITECTURE</div>
+        </div>
+        <p class="team-bio"><code>//</code> Maintaining the page network, reliable route mapping, and adaptive structure for every entry point.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <p>// BEYBEY WORLD © 2026 CORE_SYSTEM. ALL RIGHTS RESERVED.</p>
+      <a class="footer-about-link" href="about.html">ABOUT US</a>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

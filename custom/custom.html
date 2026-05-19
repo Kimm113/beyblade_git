@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYBEY WORLD — Customiser ULTRA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="custom.css">
+  <link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+
+<div class="cyber-grid"></div>
+<div class="scanlines"></div>
+
+<div class="app">
+
+  <div class="nav-wrapper">
+    <nav class="navbar">
+      <ul class="nav-menu">
+        <li><a href="../home.html">Home</a></li>
+        <li><a href="../news/news.html">News</a></li>
+        <li><a href="../gallery/gallery.html">Gallery</a></li>
+        <li><a href="custom.html" class="active">Custom</a></li>
+        <li><a href="../battle/battle.html">Battle</a></li>
+        <li><a href="../series/series.html">Series</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">// MY SAVED COMBOS</span>
+        <button class="modal-close-btn" onclick="toggleModal(event)">✕</button>
+      </div>
+      <div class="modal-grid" id="modal-grid"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="name-modal" onclick="closeNameModal(event)">
+    <div class="modal-box style-modal-sm">
+      <div class="modal-header">
+        <span class="modal-title">// INITIALIZE REGISTRY</span>
+        <button class="modal-close-btn" onclick="closeNameModalBtn()">✕</button>
+      </div>
+      <div class="name-modal-body">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="bey-name-input"
+            placeholder="ENTER DESIGNATION..."
+            maxlength="30"
+          >
+          <span class="input-focus-line"></span>
+        </div>
+        <button onclick="confirmSave()" class="cyber-save-btn">
+          CONFIRM BLUEPRINT ⚡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-hero custom-hero">
+    <h1><span class="accent">BEY-CUSTOMISER</span><span class="version-tag">v3.0</span></h1>
+    <p>Forge, tune, and calibrate your ultimate tactical battle asset</p>
+  </div>
+
+  <div class="main">
+
+    <div class="left-panel">
+      <div class="part-box active-module" data-part="layer">
+        <div class="module-indicator"></div>
+        <div class="part-box-content">
+          <div class="part-title">CORE LAYER</div>
+          <div class="part-sub" id="layer-name-text">Layer 1</div>
+        </div>
+      </div>
+      <div class="part-box" data-part="disc">
+        <div class="module-indicator"></div>
+        <div class="part-box-content">
+          <div class="part-title">FORGE DISC</div>
+          <div class="part-sub" id="disc-name-text">Disc 1</div>
+        </div>
+      </div>
+      <div class="part-box" data-part="driver">
+        <div class="module-indicator"></div>
+        <div class="part-box-content">
+          <div class="part-title">PERFORMANCE DRIVER</div>
+          <div class="part-sub" id="driver-name-text">Driver 1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="assembly-chamber">
+        <div class="holo-ring"></div>
+        <div class="holo-ring-outer"></div>
+        
+        <div class="part-row unit-layer">
+          <button class="arrow-btn prev" onclick="changeLayer(-1)">‹</button>
+          <div class="part-display design-glow"><img id="layer-img" alt="Layer"></div>
+          <button class="arrow-btn next" onclick="changeLayer(1)">›</button>
+        </div>
+        
+        <div class="part-row unit-disc">
+          <button class="arrow-btn prev" onclick="changeDisc(-1)">‹</button>
+          <div class="part-display design-glow"><img id="disc-img" alt="Disc"></div>
+          <button class="arrow-btn next" onclick="changeDisc(1)">›</button>
+        </div>
+        
+        <div class="part-row unit-driver">
+          <button class="arrow-btn prev" onclick="changeDriver(-1)">‹</button>
+          <div class="part-display small design-glow"><img id="driver-img" alt="Driver"></div>
+          <button class="arrow-btn next" onclick="changeDriver(1)">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="stats-box">
+        <div class="stats-title">// SYSTEM DIAGNOSTICS</div>
+        
+        <div class="stat">
+          <div class="stat-top"><span>ATTACK</span><span id="atk-val" class="neon-txt-red">0</span></div>
+          <div class="bar-container">
+            <div class="bar" id="atk-bar"></div>
+          </div>
+        </div>
+        
+        <div class="stat">
+          <div class="stat-top"><span>DEFENSE</span><span id="def-val" class="neon-txt-blue">0</span></div>
+          <div class="bar-container">
+            <div class="bar" id="def-bar"></div>
+          </div>
+        </div>
+        
+        <div class="stat">
+          <div class="stat-top"><span>STAMINA</span><span id="stm-val" class="neon-txt-green">0</span></div>
+          <div class="bar-container">
+            <div class="bar" id="stm-bar"></div>
+          </div>
+        </div>
+        
+        <div class="stat">
+          <div class="stat-top"><span>COMBAT RATING</span></div>
+          <div class="stars-container">
+            <div class="stars" id="stars"></div>
+          </div>
+        </div>
+      </div>
+      
+      <button class="saves-open-btn" onclick="toggleModal(event)">
+        ACCESS VAULT <span class="nav-saves-badge" id="nav-saves-badge"></span>
+      </button>
+      <button class="battle-btn" id="saveBtn">LOCK IN BLUEPRINT</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="custom.js"></script>
+<script src="../nav.js"></script>
+  <footer class="site-footer">
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <p>// BEYBEY WORLD © 2026 CORE_SYSTEM. ALL RIGHTS RESERVED.</p>
+      <a class="footer-about-link" href="../about.html">ABOUT US</a>
+    </div>
+  </footer>
+</body>
+</html>

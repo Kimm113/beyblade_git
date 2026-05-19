@@ -1,0 +1,291 @@
+/* ================================================
+   BEYBEY WORLD — Shared Navigation
+   Burger: fixed top-right.
+   On open: horizontal pill animates in at top-center.
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap');
+
+body {
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.1;
+}
+
+/* ================================================
+   BURGER WRAPPER — pinned top-right at all times
+   ================================================ */
+.nav-wrapper {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  left: auto;
+  width: auto;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+/* ================================================
+   BURGER BUTTON
+   ================================================ */
+.nav-burger-wrap {
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.nav-burger {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 60, 180, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-burger:hover {
+  background: rgba(0, 80, 210, 0.9);
+}
+
+.nav-burger-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.nav-burger-icon span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  transform-origin: center;
+}
+
+/* Animate burger to X when open */
+.nav-wrapper.open .nav-burger-icon span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-wrapper.open .nav-burger-icon span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-wrapper.open .nav-burger-icon span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ================================================
+   NAVBAR PILL — horizontal, top-center, hidden by default
+   ================================================ */
+.navbar {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Top-center anchor */
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+
+  background: rgba(5, 5, 25, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 100px;
+  border: 1px solid rgba(146, 93, 255, 0.3);
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.5), 0 0 20px rgba(146, 93, 255, 0.12);
+  padding: 6px 10px;
+  white-space: nowrap;
+
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Open state — slides into view at top-center */
+.nav-wrapper.open .navbar {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+
+/* ================================================
+   NAV LINKS — horizontal row
+   ================================================ */
+.nav-menu,
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  gap: 2px;
+}
+
+.nav-menu a,
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 100px;
+  display: block;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-links a:hover {
+  background: rgba(146, 93, 255, 0.18);
+  color: #ffffff;
+}
+
+.nav-menu a.active,
+.nav-links a.active {
+  background: rgba(0, 229, 255, 0.12);
+  color: #00e5ff;
+}
+
+/* ================================================
+   PAGE HERO HEADER (shared utility)
+   ================================================ */
+.page-hero {
+  padding: 96px 48px 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  letter-spacing: 6px;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: #eef0f6;
+}
+
+.page-hero h1 .accent {
+  color: #00e5ff;
+}
+
+.page-hero p {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(238, 240, 246, 0.55);
+  letter-spacing: 1px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.site-footer {
+  background: rgba(7, 7, 19, 0.95);
+  border-top: 1px solid rgba(146, 93, 255, 0.25);
+  padding: 28px 24px;
+  color: rgba(238, 240, 246, 0.86);
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+}
+
+.site-footer .footer-divider {
+  width: min(100%, 1200px);
+  height: 1px;
+  margin: 0 auto 18px;
+  background: rgba(146, 93, 255, 0.18);
+  opacity: 0.65;
+}
+
+.site-footer .footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(238, 240, 246, 0.78);
+}
+
+.site-footer .footer-about-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.site-footer .footer-about-link:hover {
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+
+/* ================================================
+   RESPONSIVE — scrollable pill on mobile
+   ================================================ */
+@media (max-width: 640px) {
+  .nav-wrapper {
+    top: 12px;
+    right: 12px;
+  }
+
+  .nav-burger {
+    width: 44px;
+    height: 44px;
+  }
+
+  .navbar {
+    top: 12px;
+    max-width: calc(100vw - 80px); /* leave room so it doesn't overlap the burger */
+    padding: 4px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .navbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-menu a,
+  .nav-links a {
+    font-size: 10px;
+    padding: 7px 10px;
+    letter-spacing: 1px;
+  }
+
+  .page-hero {
+    padding: 80px 20px 24px;
+  }
+
+  .page-hero h1 {
+    font-size: 44px;
+  }
+}

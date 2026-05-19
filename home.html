@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYBEY WORLD — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #925dff;
+      --primary-glow: rgba(146, 93, 255, 0.4);
+      --accent: #ff2d6d;
+      --accent-glow: rgba(255, 45, 109, 0.4);
+      --bg-dark: #070714;
+      --panel-bg: rgba(13, 13, 34, 0.65);
+      --border-neon: rgba(146, 93, 255, 0.25);
+      --text-muted: #8f8fb7;
+    }
+
+    body {
+      background: var(--bg-dark);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      color: #eef0f6;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+      z-index: 999;
+      background-size: 100% 4px, 6px 100%;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      font-size: 80px;
+    }
+
+    p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+    a { color: var(--primary); text-decoration: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Page header — top padding clears the fixed burger button (68px) */
+    .page-header {
+      text-align: center;
+      padding: 5px 0 10px;
+      color: #ffffff;
+      font-size: 50px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero {
+      position: relative;
+      padding-top: 0;
+      padding-bottom: 60px;
+      text-align: center;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-video-container {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+    .hero-video-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(7, 7, 20, 0.4) 0%, var(--bg-dark) 95%);
+      pointer-events: none;
+    }
+
+    .hero-branding { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+
+    .page-logo {
+      display: block;
+      max-width: 750px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 20px var(--primary-glow));
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-neon);
+      padding: 8px 28px;
+      border-radius: 4px;
+      background: rgba(13, 13, 34, 0.7);
+      backdrop-filter: blur(8px);
+      margin-top: 15px;
+    }
+
+    .hero-text-section {
+      width: 100%;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-text-section h1 { color: #eef0f6; margin-bottom: 16px; }
+
+    .accent {
+      background: linear-gradient(135deg, #ffffff 40%, var(--primary));
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px var(--primary-glow));
+    }
+
+    .hero-text-section p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .home-previews {
+      background: var(--bg-dark);
+      padding: 40px 0 120px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .preview-section {
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-neon);
+      padding: 60px 0;
+      margin-bottom: 40px;
+      border-radius: 8px;
+    }
+
+    .preview-slider-head { text-align: center; margin-bottom: 40px; }
+
+    .preview-slider-head h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 32px;
+      margin: 0;
+      color: #ffffff;
+      text-transform: uppercase;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .preview-slider-head h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .preview-scroller-wrapper { position: relative; display: flex; align-items: center; }
+
+    .preview-scroller {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 4px;
+      width: 100%;
+      scrollbar-width: none;
+      touch-action: pan-x;
+    }
+
+    .preview-scroller::-webkit-scrollbar { display: none; }
+
+    .preview-card,
+    .preview-card * {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .preview-card {
+      flex: 0 0 auto;
+      width: 360px;
+      height: 110px;
+      background: rgba(16, 16, 38, 0.6);
+      border: 1px solid rgba(146, 93, 255, 0.2);
+      display: flex;
+      overflow: hidden;
+      border-radius: 6px;
+      transition: border-color 0.3s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .preview-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(255, 45, 109, 0.25);
+      transform: translateY(-2px);
+      background: rgba(22, 22, 53, 0.8);
+      text-decoration: none;
+    }
+
+    .card-img-wrapper {
+      width: 110px;
+      height: 100%;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(146, 93, 255, 0.2);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 6px;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px var(--primary-glow));
+      transition: filter 0.3s ease;
+    }
+
+    .preview-card:hover .card-img-wrapper img {
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+    }
+
+    .card-info { padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; }
+
+    .card-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 1px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      color: #ffffff;
+      font-weight: 400;
+      line-height: 1.4;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .preview-footer-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .slider-dots { display: flex; gap: 8px; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      transform: scale(1.15);
+    }
+
+    .preview-see-more {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border: 1px solid var(--border-neon);
+      padding: 8px 24px;
+      border-radius: 4px;
+      background: rgba(146, 93, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .preview-see-more:hover {
+      background: rgba(146, 93, 255, 0.15);
+      color: #d9b8ff;
+      box-shadow: 0 0 12px rgba(146, 93, 255, 0.2);
+    }
+
+    .side-arrow {
+      background: rgba(13, 13, 34, 0.85);
+      border: 1px solid var(--border-neon);
+      color: var(--primary);
+      font-size: 16px;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      z-index: 5;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      flex-shrink: 0;
+    }
+
+    .side-arrow:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .arrow-left { left: -45px; }
+    .arrow-right { right: -45px; }
+
+    @media (max-width: 1320px) { .side-arrow { display: none; } }
+
+    @media (max-width: 640px) {
+      .page-header { padding-top: 60px; font-size: 32px; }
+      .hero { padding-top: 10px; }
+      .hero-text-section h1 { font-size: 44px; }
+      .hero-text-section p { font-size: 15px; padding: 0 10px; }
+      .preview-card { width: 300px; height: 100px; }
+      .card-img-wrapper { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanlines"></div>
+
+  <div class="nav-wrapper" id="navWrapper">
+    <div class="nav-burger-wrap"></div>
+    <nav class="navbar">
+      <ul class="nav-menu">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="news/news.html">News</a></li>
+        <li><a href="gallery/gallery.html">Gallery</a></li>
+        <li><a href="custom/custom.html">Custom</a></li>
+        <li><a href="battle/battle.html">Battle</a></li>
+        <li><a href="series/series.html">Series</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <header class="page-header">BEYBEY WORLD</header>
+
+  <section class="hero">
+    <div class="hero-video-container">
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="home_bg.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="container">
+      <div class="hero-branding">
+        <img class="page-logo" src="beyblade logo.png" alt="Beyblade logo">
+        <span class="hero-badge">OG &bull; Metal &bull; Burst &bull; X</span>
+      </div>
+      <div class="hero-text-section">
+        <h1>Your All-In-One<br><span class="accent">Beyblade</span> Universe</h1>
+        <p>Stay updated, customize your builds, and relive the franchise from the very start.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="home-previews">
+
+    <!-- News -->
+    <section class="preview-section">
+      <div class="container">
+        <div class="preview-slider-head"><h2>News</h2></div>
+        <div class="preview-scroller-wrapper">
+          <button class="side-arrow arrow-left" data-prev>&#9664;</button>
+          <div class="preview-scroller" data-slider>
+            <a href="news/news.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="image/beyblade_world.webp" alt="Beyblade World GP Final"></div>
+              <div class="card-info">
+                <div class="card-date">2026.3.21</div>
+                <div class="card-title">The BEYBLADE X GP FINAL 2026 in BANGKOK</div>
+              </div>
+            </a>
+            <a href="news/news.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="picture/Storm_Pegasus_105RF.png" alt="Storm Pegasus"></div>
+              <div class="card-info">
+                <div class="card-date">2026.3.21</div>
+                <div class="card-title">Beyond the arena, there's a whole world to discover.</div>
+              </div>
+            </a>
+            <a href="news/news.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="picture/Wizard_Arrow_4-80B.png" alt="Wizard Arrow"></div>
+              <div class="card-info">
+                <div class="card-date">2026.5.13</div>
+                <div class="card-title">North America, your road to the Grand Prix starts NOW.</div>
+              </div>
+            </a>
+          </div>
+          <button class="side-arrow arrow-right" data-next>&#9654;</button>
+        </div>
+        <div class="preview-footer-controls">
+          <div class="slider-dots">
+            <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <a class="preview-see-more" href="news/news.html">More News</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom -->
+    <section class="preview-section">
+      <div class="container">
+        <div class="preview-slider-head"><h2>Custom</h2></div>
+        <div class="preview-scroller-wrapper">
+          <button class="side-arrow arrow-left" data-prev>&#9664;</button>
+          <div class="preview-scroller" data-slider>
+            <a href="custom/custom.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="customIMG/layer1.png" alt="Layer"></div>
+              <div class="card-info">
+                <div class="card-date">Build Feature</div>
+                <div class="card-title">Pick a Layer: Choose your top tier configuration strategy.</div>
+              </div>
+            </a>
+            <a href="custom/custom.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="customIMG/disc1.png" alt="Disc"></div>
+              <div class="card-info">
+                <div class="card-date">Build Feature</div>
+                <div class="card-title">Choose a Disc: Balance weight distributions accurately.</div>
+              </div>
+            </a>
+            <a href="custom/custom.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="customIMG/driver1.webp" alt="Driver"></div>
+              <div class="card-info">
+                <div class="card-date">Build Feature</div>
+                <div class="card-title">Dial the Driver: Select tips tailored for extreme stamina.</div>
+              </div>
+            </a>
+          </div>
+          <button class="side-arrow arrow-right" data-next>&#9654;</button>
+        </div>
+        <div class="preview-footer-controls">
+          <div class="slider-dots">
+            <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <a class="preview-see-more" href="custom/custom.html">More Custom Options</a>
+        </div>
+      </div>
+    </section>
+    <!-- Series -->
+    <section class="preview-section">
+      <div class="container">
+        <div class="preview-slider-head"><h2>Series</h2></div>
+        <div class="preview-scroller-wrapper">
+          <button class="side-arrow arrow-left" data-prev>&#9664;</button>
+          <div class="preview-scroller" data-slider>
+            <a href="series/series.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="picture/Victory_Valkyrie_BV.png" alt="Victory Valkyrie"></div>
+              <div class="card-info">
+                <div class="card-date">Generations</div>
+                <div class="card-title">Explore the original classic generations timeline.</div>
+              </div>
+            </a>
+            <a href="series/series.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="picture/Dragoon_Galaxy_Turbo.png" alt="Dragoon Galaxy Turbo"></div>
+              <div class="card-info">
+                <div class="card-date">Generations</div>
+                <div class="card-title">Relive the high octane Metal Saga eras.</div>
+              </div>
+            </a>
+            <a href="series/series.html" class="preview-card">
+              <div class="card-img-wrapper"><img src="picture/Death_Quetzalcoatl_125SF.png" alt="Death Quetzalcoatl"></div>
+              <div class="card-info">
+                <div class="card-date">Generations</div>
+                <div class="card-title">Dive deep into Burst configurations and systems.</div>
+              </div>
+            </a>
+          </div>
+          <button class="side-arrow arrow-right" data-next>&#9654;</button>
+        </div>
+        <div class="preview-footer-controls">
+          <div class="slider-dots">
+            <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <a class="preview-see-more" href="series/series.html">More Series Info</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.preview-section').forEach(function (section) {
+        var scroller = section.querySelector('[data-slider]');
+        var prev = section.querySelector('[data-prev]');
+        var next = section.querySelector('[data-next]');
+        var dots = section.querySelectorAll('.dot');
+        if (!scroller) return;
+
+        var isDragging = false;
+        var dragStartX = 0;
+
+        function getStep() {
+          var card = scroller.querySelector('.preview-card');
+          return card ? card.offsetWidth + 20 : 380;
+        }
+
+        if (prev) prev.addEventListener('click', function () { scroller.scrollBy({ left: -getStep(), behavior: 'smooth' }); });
+        if (next) next.addEventListener('click', function () { scroller.scrollBy({ left: getStep(), behavior: 'smooth' }); });
+
+        scroller.addEventListener('pointerdown', function (event) {
+          isDragging = false;
+          dragStartX = event.clientX;
+          scroller.setPointerCapture(event.pointerId);
+        });
+
+        scroller.addEventListener('pointermove', function (event) {
+          if (event.pressure === 0 && event.pointerType === 'mouse') return;
+          if (!isDragging && Math.abs(event.clientX - dragStartX) > 10) {
+            isDragging = true;
+          }
+        });
+
+        scroller.addEventListener('pointerup', function () {
+          setTimeout(function () { isDragging = false; }, 0);
+        });
+
+        scroller.addEventListener('pointercancel', function () {
+          isDragging = false;
+        });
+
+        scroller.querySelectorAll('.preview-card').forEach(function (card) {
+          card.addEventListener('click', function (event) {
+            if (isDragging) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          });
+        });
+
+        scroller.addEventListener('scroll', function () {
+          var index = Math.round(scroller.scrollLeft / getStep());
+          dots.forEach(function (dot, i) { dot.classList.toggle('active', i === index); });
+        });
+      });
+    })();
+  </script>
+
+  <script src="nav.js"></script>
+  <footer class="site-footer">
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <p>// BEYBEY WORLD © 2026 CORE_SYSTEM. ALL RIGHTS RESERVED.</p>
+      <a class="footer-about-link" href="about.html">ABOUT US</a>
+    </div>
+  </footer>
+</body>
+</html>
